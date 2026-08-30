@@ -1,102 +1,64 @@
-# Testing and Benchmarks
+<!-- LSF-WIKI-MANAGED -->
+# Testing and benchmarks
 
-> **Document role:** Verification map. Test specifications and benchmark definitions in the repository are authoritative.
+LSF treats resource, containment, and interface claims as testable evidence.
+The current Phase 0 result is deliberately bounded to its measured local and
+native-Linux configurations.
 
-## Why tests are central
+## Repository validation
 
-LSF's primary architectural claim is measurable. Interface compilation cannot prove that dormant services consume no execution resources or that reused cells do not leak state.
+`make validate` and `make repository-tests` cover the contract/source baseline.
+The full Phase 0 gate adds real executable composition, a fresh baseline, and
+independent raw-evidence verification.
 
-The implementation must make resource, isolation, compatibility, and failure semantics observable and testable.
+| Command | Purpose | Authorization meaning |
+|---|---|---|
+| `make validate` | Build/lint/test/contracts/SDK baseline | No Phase 1 authorization. |
+| `make phase0-spike-demo` | Local real echo and containment demonstration | No Phase 1 authorization. |
+| `make phase0-gate-smoke` | Deterministic CI-sized gate path | Reports authorization separately; not enough by itself. |
+| `make phase0-gate` | Full clean-checkout gate and receipt | The only route to an authorized Phase 0 handoff for an execution identity. |
 
-## Invariant suites
+## Recorded Phase 0 evidence
 
-### Dormant-service scaling
+The repository retains a baseline, native-Linux calibration, CPU/allocation
+profile, and long-running resource soak. The gate does not trust a summary
+field alone: it checks raw artifacts, archive manifests, hashes, path safety,
+schemas, configuration, identities, and regenerated aggregates.
 
-Register 100, 1,000, 10,000, and 100,000 dormant releases. Process count, OS-thread count, socket count, and execution-cell count must remain constant. Metadata, route indexes, and disk storage may grow.
+The retained August 30 native-Linux full receipt is the current authorized
+record for its canonical execution identity. It does not make the measured
+single-host evidence a production claim or apply automatically to later
+execution-affecting changes.
 
-### Reclamation
+The resource soak is a single-host observational plateau for its recorded
+configuration. It is not a production SLO, cross-machine comparison, or proof
+of arbitrary-duration leak freedom.
 
-After repeated calls, resident memory should return near the fixed-runtime plus bounded-cache baseline. File descriptors, handles, timers, provider leases, and temporary blobs must remain bounded.
+Browse the retained [Phase 0 evidence directory](https://github.com/KirilsTurkins/latent-service-fabric/tree/development/benchmarks/phase0)
+alongside the [completion-gate document](https://github.com/KirilsTurkins/latent-service-fabric/blob/development/docs/phase-0-completion.md).
+Artifact names, checksums, and execution identity are part of the evidence;
+do not assume that the newest-looking directory is automatically applicable.
 
-### Isolation
+## Evidence has a compatibility boundary
 
-Tests must establish that:
+The gate compares raw evidence and regenerated aggregates with the source,
+fixture, configuration, and toolchain identity that produced them. A renamed
+summary, copied archive, or changed execution path cannot turn old evidence
+into a result for a newer implementation.
 
-- a guest trap cannot corrupt another activation;
-- one activation cannot access another handle table or memory;
-- tenant state cannot cross namespaces;
-- cell reuse cannot reveal previous input, output, or secrets;
-- malformed payloads fail before unsafe host work;
-- AOT artifacts with incompatible engine keys are rejected.
+## Native-Linux boundary
 
-### Route pinning
+New calibration, `perf`/Heaptrack profiling, and soak evidence must be
+collected on a clean native Linux host or VM. WSL and containers are rejected
+as new reference environments. The commands are manual/heavyweight and not
+ordinary PR smoke checks.
 
-In-flight activations finish on their pinned release after a route switch. New calls use only revisions in the new snapshot.
+## Future proof obligations
 
-### Budget hierarchy
+Later phases must separately prove dormant-service scaling, multi-tenant
+isolation, routing, capability reclamation, state/effect recovery,
+local/remote semantic equivalence, cluster behavior, and production telemetry.
+The Phase 0 echo fixture cannot establish those claims by implication.
 
-Child work cannot exceed the parent's remaining deadline, CPU, fan-out, outbound-call, state, blob, log, or effect budgets.
-
-### Failure ambiguity
-
-Tests cover response loss after state commit or provider dispatch. Automatic retries are allowed only when operation semantics and idempotency make them safe.
-
-### Local and remote equivalence
-
-Domain output, platform errors, identity, deadlines, budgets, tracing, state semantics, and accounting must match across inline, isolated-local, and remote binding modes.
-
-## Repository test categories
-
-| Category | Purpose |
-|---|---|
-| `conformance` | Backend and provider behavior against stable platform contracts |
-| `compatibility` | Contract and version-evolution rules |
-| `security` | Authorization, isolation, trust, and malformed-input controls |
-| `integration` | Multi-subsystem behavior |
-| `chaos` | Fault injection and recovery behavior |
-| `leak` | Memory, handle, descriptor, secret, and cell-reuse leakage |
-
-## Benchmark tracks
-
-| Benchmark | Question |
-|---|---|
-| Idle scaling | Does registered service count change resident execution resources? |
-| Activation latency | What are cold, cached, and prepared activation costs? |
-| Local call | What does an inline or isolated-node call cost? |
-| Remote call | What does transport and node placement add? |
-| Memory reclamation | Are activation-owned pages and buffers returned? |
-| State throughput | What are transaction and conflict costs? |
-| Fusion | When does derived composition help, and does it preserve semantics? |
-
-## Current baseline versus future runtime proof
-
-`make validate` currently proves deterministic interface compilation and repository consistency. It does not yet prove:
-
-- runtime isolation;
-- execution latency;
-- memory reclamation;
-- local/remote semantic equivalence;
-- zero idle allocation under service registration;
-- state/effect recovery behavior.
-
-Those proofs begin with the Phase 0 vertical slice and expand with each roadmap phase.
-
-## Evidence expected in implementation pull requests
-
-A relevant PR should state:
-
-- the invariant being implemented;
-- the measurement or test oracle;
-- expected bounds;
-- failure cases;
-- resource-accounting impact;
-- compatibility and security impact;
-- reproducible test or benchmark commands.
-
-## Canonical sources
-
-- [Test invariants](https://github.com/KirilsTurkins/latent-service-fabric/blob/release/docs/testing/invariants.md)
-- [Test specifications](https://github.com/KirilsTurkins/latent-service-fabric/tree/release/tests)
-- [Benchmark definitions](https://github.com/KirilsTurkins/latent-service-fabric/tree/release/benchmarks)
-- [Validation baseline](https://github.com/KirilsTurkins/latent-service-fabric/blob/release/VALIDATION.md)
-- [Roadmap](https://github.com/KirilsTurkins/latent-service-fabric/blob/release/docs/roadmap.md)
+Read [Phase 0 status](Phase-0-Status), [test invariants](https://github.com/KirilsTurkins/latent-service-fabric/blob/development/docs/testing/invariants.md),
+and [Phase 0 baselines](https://github.com/KirilsTurkins/latent-service-fabric/blob/development/docs/phase-0-baselines.md).

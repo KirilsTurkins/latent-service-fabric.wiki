@@ -1,37 +1,34 @@
+<!-- LSF-WIKI-MANAGED -->
 ### Start
 
 - [[Home]]
+- [[Phase-0-Status|Phase 0 status]]
+- [[Phase-0-Runbook|Phase 0 runbook]]
 - [[Getting-Started|Getting started]]
-- [[Core-Concepts|Core concepts]]
 - [[FAQ]]
 - [[Glossary]]
 
-### Architecture
+### Implemented Phase 0
 
+- [[Core-Concepts|Core concepts]]
 - [[Architecture]]
 - [[Activation-Lifecycle|Activation lifecycle]]
 - [[Execution-Cells|Execution cells]]
-- [[Security-and-Isolation|Security and isolation]]
-- [[State-and-Effects|State and effects]]
-- [[Deployment-and-Routing|Deployment and routing]]
-
-### Build
-
-- [[Contracts-and-APIs|Contracts and APIs]]
 - [[Capsule-Development|Capsule development]]
-- [[Development-Workflow|Development workflow]]
 - [[Testing-and-Benchmarks|Testing and benchmarks]]
 
-### Project
+### Contracts and target architecture
 
+- [[Contracts-and-APIs|Contracts and APIs]]
+- [[Security-and-Isolation|Security and isolation]]
+- [[Deployment-and-Routing|Deployment and routing]]
+- [[State-and-Effects|State and effects]]
 - [[Roadmap]]
-- [[Design-Governance|Design governance]]
+
+### Project reference
+
+- [[Development-Workflow|Development workflow]]
 - [[Repository-Map|Repository map]]
-
-### Canonical sources
-
+- [[Design-Governance|Design governance]]
 - [Repository](https://github.com/KirilsTurkins/latent-service-fabric)
-- [Architecture index](https://github.com/KirilsTurkins/latent-service-fabric/blob/release/ARCHITECTURE.md)
-- [API surface](https://github.com/KirilsTurkins/latent-service-fabric/blob/release/docs/api-surface.md)
-- [ADRs](https://github.com/KirilsTurkins/latent-service-fabric/tree/release/adr)
-- [Issues](https://github.com/KirilsTurkins/latent-service-fabric/issues)
+- [Current issues](https://github.com/KirilsTurkins/latent-service-fabric/issues)

@@ -1,127 +1,75 @@
+<!-- LSF-WIKI-MANAGED -->
+<!-- LSF-PHASE0-GATE: authorized -->
 # Roadmap
 
-> **Document role:** Reader-friendly phase map. Issues, milestones, accepted ADRs, and `docs/roadmap.md` determine actual implementation scope and ordering.
+The roadmap communicates intended sequencing. It is not a claim that a phase
+has shipped, nor does it replace the authoritative [engineering roadmap](https://github.com/KirilsTurkins/latent-service-fabric/blob/development/docs/roadmap.md)
+or linked issues.
 
-## Phase 0 — Executable spike
+![LSF delivery roadmap](assets/roadmap-phases.svg)
 
-Target:
+## Phase 0 — executable spike
 
-- repository contracts;
-- one Rust echo capsule;
-- one fixed cell pool;
-- Wasmtime component loading;
-- timeout and trap containment;
-- baseline measurements.
+Implemented: repository contracts, one Rust echo component, Wasmtime Component
+Model loading, fixed generic cells, containment/recovery tests, baseline
+measurements, calibration, profiling, and resource-soak evidence.
 
-Success must include an end-to-end activation and the first proof that dormant registrations do not allocate service-specific execution resources.
+**Gate state:** authorized for the August 30 clean native-Linux receipt's
+canonical execution identity. The authorizing full receipt validates matched
+raw archives, execution identity, profiling, resource soak, and a fresh
+baseline together. A closed issue, passing raw aggregate, or smoke result is
+not an equivalent authorization.
 
-## Phase 1 — Single-node stateless fabric
+Use the [Phase 0 runbook](Phase-0-Runbook) to distinguish ordinary validation,
+smoke validation, the full gate, and native-Linux evidence collection.
 
-Target:
+## Authorization is not a completion claim
 
-- standalone node;
-- local release catalog and route table;
-- admission and scheduling;
-- activation envelopes and budgets;
-- context, log, clock, and related baseline capabilities;
-- generic invocation API;
-- CLI flow;
-- telemetry.
+The receipt authorizes Phase 1 engineering work for its canonical execution
+identity. It does not represent a later capability as merged, complete, or
+production-ready, and it cannot substitute for issue-specific design, tests,
+or acceptance evidence. The linked issue and repository authority determine
+when each change is ready to merge or close.
 
-This phase establishes the core execution path before clustering.
+## Phase 1 — single-node stateless fabric — authorized to begin
 
-## Phase 2 — Packaging and supply chain
+Authorized scope: standalone node, local release catalog and route table,
+admission and scheduling, activation envelopes/budgets, baseline capabilities,
+generic invocation, CLI flow, and telemetry. Individual features remain
+subject to their own issue acceptance criteria.
 
-Target:
+## Phase 2 — packaging and supply chain
 
-- OCI push and pull;
-- signatures;
-- provenance and SBOM;
-- trusted AOT cache;
-- atomic routing;
-- canary rollout and rollback.
+Planned: OCI push/pull, signatures, provenance, SBOM, trusted AOT cache,
+atomic routes, canary, and rollback.
 
-## Phase 3 — Capabilities
+## Phase 3 — capabilities
 
-Target:
+Planned: capability broker, policy grants, HTTP, blobs, secrets, events,
+bounded provider pooling, auditing, and descendant budgets.
 
-- capability broker and policy grants;
-- outbound HTTP;
-- blobs;
-- secrets;
-- events;
-- bounded provider pooling;
-- auditing;
-- descendant budgets.
+## Phase 4 — state and effects
 
-## Phase 4 — State and effects
+Planned: transactional keyed state, optimistic concurrency, durable outbox,
+effect dispatch, idempotency, and entity-key routing.
 
-Target:
+## Phase 5 — cluster
 
-- transactional keyed state;
-- optimistic concurrency;
-- durable outbox;
-- effect dispatcher;
-- idempotency;
-- entity-key routing.
+Planned: separated control plane, route watches, direct node invocation, mTLS
+identity, artifact prefetch, state affinity, and multi-zone placement.
 
-## Phase 5 — Cluster
+## Phase 6 — durable workflows
 
-Target:
+Planned: explicit workflow state machines, timers, continuations, awaited
+effects, replay, and compensation.
 
-- separated control plane;
-- route watches;
-- direct node invocation;
-- mTLS workload identity;
-- artifact prefetch;
-- state affinity;
-- multi-zone placement.
+## Phase 7 — research promotion candidates
 
-## Phase 6 — Durable workflows
+Candidate tracks include paging, continuation eviction, call-graph fusion,
+immutable shared blobs, adaptive materialization, native software fault
+isolation, and hardware capabilities. Promotion requires evidence and an
+accepted decision; research is not a baseline dependency.
 
-Target:
-
-- explicit workflow state machines;
-- durable timers;
-- persisted continuations;
-- awaited effects;
-- replay;
-- compensation.
-
-## Phase 7 — Research promotion candidates
-
-Candidates include:
-
-- user-space state paging;
-- continuation eviction;
-- call-graph fusion;
-- immutable shared blobs;
-- adaptive materialization;
-- native software fault isolation;
-- hardware capability backends.
-
-Promotion requires evidence and an accepted decision; these tracks are not baseline dependencies.
-
-## Cross-phase gates
-
-Each phase should preserve:
-
-- fixed resource counts with dormant-service growth;
-- bounded queues, caches, pools, and handles;
-- explicit capability authorization;
-- pinned route and policy identity;
-- domain/platform error separation;
-- state/effect ambiguity handling;
-- local/remote semantic equivalence;
-- reproducible validation and measurable evidence.
-
-## Status interpretation
-
-The repository's current compile-smoke and validation baseline is part of Phase 0 preparation. It must not be described as a completed production runtime.
-
-## Canonical sources
-
-- [Engineering roadmap](https://github.com/KirilsTurkins/latent-service-fabric/blob/release/docs/roadmap.md)
-- [Repository issues](https://github.com/KirilsTurkins/latent-service-fabric/issues)
-- [Accepted ADRs](https://github.com/KirilsTurkins/latent-service-fabric/tree/release/adr)
-- [Research tracks](https://github.com/KirilsTurkins/latent-service-fabric/tree/release/research)
+Every phase must preserve bounded resources, explicit authorization, pinned
+identity, domain/platform error separation, reproducible validation, and
+evidence-based claims.

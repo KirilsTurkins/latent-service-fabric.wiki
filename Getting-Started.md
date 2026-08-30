@@ -1,56 +1,17 @@
-# Getting Started
+<!-- LSF-WIKI-MANAGED -->
+# Getting started
 
-> **Document role:** Explanatory onboarding. The authoritative build, validation, and contribution rules are in the main repository.
+LSF currently offers a finite local Phase 0 spike, not a daemon or deployment
+platform. Start by validating a clean checkout and then run the real Component
+Model echo path.
 
-## Understand the current scope
+## Install the pinned toolchain
 
-LSF is not yet an installable service platform. The repository contains:
+Follow the exact [toolchain guide](https://github.com/KirilsTurkins/latent-service-fabric/blob/development/docs/development/toolchain.md).
+The validation baseline pins Rust, Component Model tools, Buf, Python, Go,
+Node/TypeScript, Temurin Java, .NET, Zig, and the Zig C frontend.
 
-- authoritative WIT, Protobuf, JSON Schema, Rust trait, and SDK surfaces;
-- accepted architecture decisions and detailed protocol documents;
-- compile-smoke and contract validation tooling;
-- placeholder application entry points;
-- conformance, security, compatibility, chaos, integration, leak, and benchmark specifications.
-
-It does not yet contain a complete activation runtime or production deployment.
-
-## Choose a path
-
-### Learn the model
-
-1. Read [[Core-Concepts|Core concepts]].
-2. Read [[Architecture]].
-3. Follow one invocation through [[Activation-Lifecycle|Activation lifecycle]].
-4. Review [[Security-and-Isolation|Security and isolation]] and [[State-and-Effects|State and effects]].
-5. Use [[Glossary]] while reading canonical documents.
-
-### Evaluate the engineering claim
-
-Start with the resource invariant and then review:
-
-1. [[Execution-Cells|Execution cells]]
-2. [[Testing-and-Benchmarks|Testing and benchmarks]]
-3. [Test invariants](https://github.com/KirilsTurkins/latent-service-fabric/blob/release/docs/testing/invariants.md)
-4. [Idle-scaling benchmark specifications](https://github.com/KirilsTurkins/latent-service-fabric/tree/release/benchmarks/idle-scaling)
-5. [Memory-reclamation benchmark specifications](https://github.com/KirilsTurkins/latent-service-fabric/tree/release/benchmarks/memory-reclamation)
-
-The central claim is not established by interface compilation alone. It requires measurements showing that dormant service count does not change operating-system process, thread, socket, or execution-cell counts.
-
-### Contribute to the repository
-
-Read [CONTRIBUTING.md](https://github.com/KirilsTurkins/latent-service-fabric/blob/release/CONTRIBUTING.md) before changing contracts or architectural seams. Determine whether the change is:
-
-- an ADR-worthy architectural decision;
-- an RFC requiring review before contract changes;
-- an interface change;
-- an implementation behind an accepted interface;
-- an experiment that must remain under `research/`.
-
-Then follow [[Development-Workflow|Development workflow]] and [[Design-Governance|Design governance]].
-
-## Validate a clean checkout
-
-The supported reference environment is Linux or WSL. Install the exact versions documented in the [toolchain baseline](https://github.com/KirilsTurkins/latent-service-fabric/blob/release/docs/development/toolchain.md), then run:
+From the repository root:
 
 ```bash
 python3.13 -m venv .venv
@@ -59,30 +20,69 @@ python -m pip install --requirement tools/requirements.lock
 make validate
 ```
 
-The validation target checks formatting, compilation, Clippy, tests, WIT parsing and generated bindings, Protobuf lint and descriptor generation, JSON Schemas and examples, and all language SDK surfaces.
+`make validate` checks formatting, builds and tests the Rust workspace,
+validates contracts/components, and verifies all supported SDK surfaces. It
+does not start a network service.
 
-Passing validation establishes source consistency and reproducibility. It does not establish runtime correctness, isolation, performance, or the zero-idle-allocation invariant.
+## Run the local executable spike
 
-## Repository entry points
+```bash
+make phase0-spike-demo
+```
 
-| Need | Start here |
-|---|---|
-| Project summary | [README](https://github.com/KirilsTurkins/latent-service-fabric/blob/release/README.md) |
-| Architectural source map | [ARCHITECTURE.md](https://github.com/KirilsTurkins/latent-service-fabric/blob/release/ARCHITECTURE.md) |
-| Contract map | [API surface](https://github.com/KirilsTurkins/latent-service-fabric/blob/release/docs/api-surface.md) |
-| Exact tool versions | [Toolchain baseline](https://github.com/KirilsTurkins/latent-service-fabric/blob/release/docs/development/toolchain.md) |
-| Validation scope | [VALIDATION.md](https://github.com/KirilsTurkins/latent-service-fabric/blob/release/VALIDATION.md) |
-| Contribution rules | [CONTRIBUTING.md](https://github.com/KirilsTurkins/latent-service-fabric/blob/release/CONTRIBUTING.md) |
-| Planned phases | [Engineering roadmap](https://github.com/KirilsTurkins/latent-service-fabric/blob/release/docs/roadmap.md) |
-| Open work | [Issues](https://github.com/KirilsTurkins/latent-service-fabric/issues) |
+The target builds the echo and containment components, builds `latentd`,
+exercises the executable E2E and containment suite, and emits one compact JSON
+result for a real echo invocation. The process opens no listener or socket.
 
-## Before implementing a subsystem
+For a direct local invocation after building the capsule:
 
-Confirm four things:
+```bash
+python3 tools/build_echo_capsule.py
+cargo run --quiet --locked -p latentd -- \
+  phase0-spike invoke-once \
+  --capsule target/capsules/echo \
+  --input 'hello through LSF' \
+  --pool-capacity 2 \
+  --pool-queue-capacity 16 \
+  --runtime-workers 2 \
+  --memory-bytes 4194304 \
+  --fuel 1000000 \
+  --timeout-ms 1000
+```
 
-1. Which contract form is authoritative: WIT, Protobuf, JSON Schema, or an internal Rust trait?
-2. Which ADRs constrain the design?
-3. Which resource, security, compatibility, and failure invariants apply?
-4. Which conformance test or benchmark proves the intended behavior?
+Read the [Phase 0 spike reference](https://github.com/KirilsTurkins/latent-service-fabric/blob/development/docs/phase-0-spike.md)
+for JSON fields and stable exit codes.
 
-Continue with [[Repository-Map|Repository map]] for the source layout.
+## Understand the gate commands
+
+```bash
+# CI-sized correctness path; never Phase 1 authorization by itself.
+make phase0-gate-smoke
+
+# Full clean-checkout completion path; succeeds only with an authorized receipt.
+make phase0-gate
+```
+
+The full command writes a receipt below `target/phase0-gate/`. Inspect
+`gate-summary.json`; a real handoff requires `authorization_status` equal to
+`authorized`, `phase1_authorized` equal to `true`, and no blockers. A blocked
+receipt is useful diagnostic evidence, not a successful completion.
+
+The retained August 30 native-Linux full receipt meets those conditions for its
+canonical execution identity. A later execution-affecting checkout must earn
+its own compatible authorization through the same full-gate checks.
+
+## Native-Linux evidence is separate
+
+Calibration, CPU/allocation profiling, and long-running soak evidence are
+heavyweight manual commands. They require a clean native Linux host or VM.
+Their scripts reject WSL and containers as sources of new reference evidence.
+See [Testing and benchmarks](Testing-and-Benchmarks) before attempting them.
+
+## Next reading
+
+- [Core concepts](Core-Concepts)
+- [Phase 0 status](Phase-0-Status)
+- [Phase 0 runbook](Phase-0-Runbook)
+- [Capsule development](Capsule-Development)
+- [Development workflow](Development-Workflow)

@@ -1,75 +1,71 @@
-# Frequently Asked Questions
+<!-- LSF-WIKI-MANAGED -->
+# FAQ
 
-> **Document role:** Concise explanation. Canonical repository documents take precedence.
+## Is a service a process in LSF?
 
-## Is LSF another ordinary microservice framework?
+No. A service is logical identity, immutable artifact metadata, policy, and
+route information. An invocation temporarily leases a generic execution cell.
 
-No. Its defining model is that deployed services remain immutable dormant artifacts until a request becomes a bounded activation. Service count must not determine process, thread, socket, or execution-cell count.
+## Is LSF production-ready today?
 
-## Does every service receive a process?
+No. The repository has a narrow Phase 0 local spike. It does not provide the
+Phase 1 public node, management, routing, deployment, or production-security
+surface.
 
-No. Normal capsule execution uses a fixed node-owned pool of reusable cells. Stronger containment may use a fixed number of trust-sharded execution hosts. Native compatibility may use an ephemeral fallback, but not as the default idle model.
+## Can Phase 1 work begin now?
 
-## Is a cell a warm service instance?
+Yes. The August 30 clean native-Linux full-gate receipt authorizes Phase 1
+engineering work for its recorded canonical execution identity. That does not
+make every Phase 1 issue merge-ready or complete: each still needs its own
+acceptance criteria, review, and evidence.
 
-No. A cell is generic while idle. It receives an exact activation identity, guest store, memory, handles, and budgets only for leased work, then must be reset before reuse.
+## Does issue #25's closure establish the Phase 0 handoff?
 
-## Why WebAssembly components?
+No. The current handoff is established by the clean-checkout full-gate receipt
+with `authorization_status: "authorized"`, not by administrative issue state.
+Issue closure alone is never a substitute for that evidence.
 
-The Component Model and WIT provide typed, language-neutral boundaries for portable capsule exports, imports, resources, asynchronous operations, and host capabilities. Wasmtime is the first engine, behind an abstraction.
+## Does a smoke gate pass authorize Phase 1?
 
-## Can capsules be written in multiple languages?
+No. `make phase0-gate-smoke` validates a smaller deterministic path and
+reports authorization separately. Only `make phase0-gate` can require an
+authorized receipt.
 
-The architecture is language-neutral at the component boundary. The repository already defines interface-only surfaces for Rust, Go, Java, .NET, TypeScript, and C, but final guest toolchains and runtime support remain implementation work.
+## What should I do when the full gate is blocked?
 
-## Why use both WIT and Protobuf?
+Keep the receipt and follow the [Phase 0 runbook](Phase-0-Runbook). A blocker
+is reviewable evidence of the exact condition that still needs correction; do
+not replace it with issue closure, a renamed aggregate, or a smoke result.
 
-WIT is authoritative for capsule and component contracts. Protobuf defines management, control-plane, node, trigger, route, audit, and generic invocation APIs. They solve different boundary problems.
+## Can WSL create new Phase 0 calibration, profiling, or soak evidence?
 
-## Where does state live?
+No. WSL can be useful for development and gate validation, but the native
+evidence scripts reject WSL and containers as new reference environments.
+Use a clean native Linux host or VM.
 
-Durable state lives behind explicit state capabilities and transactions, not in assumed persistent guest memory. Stateless, keyed transactional, entity, and explicit durable-workflow models are planned.
+## What does the Phase 0 spike prove?
 
-## Does LSF guarantee exactly-once external effects?
+It proves a bounded, local real Component Model echo path through Wasmtime,
+fixed cells, containment/recovery exercises, and documented measurement
+evidence for its recorded configuration. It does not prove a production fabric.
 
-Not universally. It guarantees the semantics explicitly provided by the selected state/effect backend and durable intent model. Arbitrary external systems still require idempotency, status inspection, and sometimes compensation.
+## Are the checked-in Protobuf services already live APIs?
 
-## What happens when a capsule traps?
+No. They are authoritative contracts and planned surfaces. An implemented,
+validated public runtime behind them is later work.
 
-The trap should terminate only that activation. Handles are revoked, staged uncommitted state is discarded, resources are reclaimed, and the generic cell is reset before reuse.
+## Why can a cell be quarantined instead of reused?
 
-## What happens when the caller times out?
+Reuse is allowed only after cleanup is explicitly proved safe. Quarantine is a
+conservative response when the runtime cannot establish that state is clean.
 
-A timeout does not prove the activation failed before commit or effect dispatch. Side-effecting clients need stable idempotency identities and activation or commit-status inspection.
+## Does the native-Linux soak prove no leaks forever?
 
-## Does the control plane handle every call?
+No. It records a bounded plateau for its selected host/configuration and
+duration. It does not establish arbitrary-duration leak freedom or a
+production SLO.
 
-No. It compiles and distributes immutable route snapshots. Nodes resolve ordinary invocations locally. A temporary control-plane outage should not stop already-known valid routes.
+## Where should I look for the current truth?
 
-## Can two service versions run at the same time?
-
-Yes. Multiple implementation and contract versions may coexist. Routes select eligible revisions, and each activation remains pinned to its selected release and policy generation.
-
-## Is there a working production runtime now?
-
-No. The current repository is an executable interface and validation scaffold. The first runtime vertical slice remains Phase 0 work.
-
-## What proves the zero-idle-resource claim?
-
-Tests and benchmarks that register increasing numbers of dormant releases while measuring processes, OS threads, sockets, cells, memory, handles, timers, and caches. Interface design alone is not proof.
-
-## When is an ADR required?
-
-When a change alters a core invariant, dependency direction, execution model, compatibility promise, contract authority, state/effect guarantee, trust boundary, or promotion of research into the core.
-
-## Are paging and call fusion required?
-
-No. They are optional research tracks unless an accepted ADR promotes them. The core model must work without them.
-
-## Why is LSF described as a working name?
-
-ADR 0018 explicitly treats “Latent Service Fabric” as a working name. The architecture and contracts should not depend on branding permanence.
-
-## Where should I start?
-
-Use [[Getting-Started|Getting started]], [[Core-Concepts|Core concepts]], and [[Architecture]].
+Start with [Phase 0 status](Phase-0-Status), then consult the linked
+`development`-branch documentation, raw evidence, receipt, and issues.

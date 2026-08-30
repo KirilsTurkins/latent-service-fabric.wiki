@@ -1,101 +1,64 @@
-# Core Concepts
+<!-- LSF-WIKI-MANAGED -->
+# Core concepts
 
-> **Document role:** Conceptual vocabulary. Formal definitions and constraints remain in the repository architecture, schemas, and ADRs.
+LSF separates durable logical identity from temporary execution allocation.
+That distinction is the foundation for the resource model.
 
-## The resource model
+| Term | Meaning |
+|---|---|
+| Service | Stable logical name and contract identity; not a process. |
+| Release | Immutable capsule artifact identified by a digest. |
+| Revision | A release combined with mutable deployment configuration. |
+| Route | A rule selecting a revision for new work. |
+| Activation | One bounded execution of a revision, function, input, identity, budget, and deadline. |
+| Execution cell | A reusable generic node allocation slot, temporarily leased by an activation. |
+| Capsule | Component binary plus manifest, contract graph, provenance, and trust information. |
+| Domain error | A result declared by a service’s WIT contract. |
+| Platform error | Infrastructure failure represented in the stable platform error model. |
 
-LSF separates **registered service identity** from **allocated execution resources**.
+## Dormant does not mean resident
 
-```text
-resident resources = fixed node runtime + active activations + bounded shared caches
-```
-
-A deployed but inactive service owns no process, operating-system thread, listener, heap, runtime instance, database pool, HTTP client pool, timer loop, or telemetry exporter. Metadata and immutable artifacts may remain stored; active execution resources do not.
-
-## Service model
-
-```text
-Service = stable logical name
-Release = immutable capsule digest
-Revision = release + deployment configuration
-Route = rule selecting a revision
-Activation = revision × function × input × identity × budget × deadline
-Result = output + state commit + effect intents + accounting
-```
-
-### Service
-
-A stable logical identity used by routing, policy, and management. It is not a PID, port, container, or resident object graph.
-
-### Capsule
-
-The immutable deployable unit containing a WebAssembly Component Model binary, WIT contract information, a capsule manifest, package metadata, supply-chain evidence, and trust material.
-
-### Release
-
-One immutable capsule identified by content digest. Reusing a semantic version does not change the digest identity; changing any covered artifact creates a different release.
-
-### Deployment and revision
-
-A deployment points to a release and adds mutable policy: capability grants, resource ceilings, placement, availability objectives, and route weight. A compiled deployment generation produces a revision.
-
-### Route and route snapshot
-
-A route maps a logical service or trigger to eligible revisions. The control plane compiles routes, bindings, and policy digests into an immutable snapshot. Nodes atomically replace snapshots; an activation pins the generation it selected.
-
-### Activation
-
-A bounded temporary execution of one function for one exact revision, caller identity, budget, and deadline. It may run, wait asynchronously, commit, fail, or suspend durably. It does not become a permanent service instance.
-
-### Execution cell
-
-A reusable sandbox allocation slot from a node-defined fixed pool. An idle cell has no service identity. During an activation it contains an isolated guest store, memory, handles, budgets, buffers, cancellation state, and accounting.
-
-### Capability
-
-An explicit, policy-scoped way for guest code to access the outside world. A capability is usable only when all three conditions hold:
+The intended model is:
 
 ```text
-capsule import request
-AND deployment grant
-AND invocation-principal authorization
+Service → release metadata + policy + route information
+Invocation → temporary activation → generic leased execution cell
 ```
 
-Handles are activation-scoped, quota-bound, expiring, auditable, and invalid after completion.
+An idle service must not obtain its own worker, listener, process, thread,
+connection pool, or Wasmtime store merely because it is registered.
 
-### Binding
+![Node and activation resource ownership](assets/resource-ownership.svg)
 
-A resolution from a consumer's imported WIT contract to a host capability or provider. Permitted physical modes are host, inline, isolated local, remote, or automatic selection within policy.
+## Phase 0 versus target architecture
 
-### State transaction
+Phase 0 proves one local execution slice: a trusted echo capsule is prepared,
+leased into a fixed generic pool, invoked in a fresh Wasmtime store, and
+cleaned up. It does **not** implement service registration, revision routing,
+admission policy, persistent deployment state, or remote invocation.
 
-An activation-scoped transaction for keyed state. Reads establish observed versions; writes and deletes are staged. Commit validates the read set and applies mutations according to the selected backend semantics.
+Those concepts remain part of the documented target architecture. They should
+not be described as runtime features until their phase-specific code,
+contracts, and evidence exist.
 
-### Effect intent
+## Bounded ownership
 
-A durable record describing an external operation, including a deterministic identity and idempotency key. Durable intent is distinct from proof that an arbitrary external system applied the effect exactly once.
+Node-owned state may be fixed or explicitly bounded: runtime workers, cell
+capacity, queue length, prepared-component cache entries/bytes, and retained
+logs. Activation-owned state exists only while a lease is active: store,
+instance, host context, temporary payloads, cancellation registration, and
+budget accounting.
 
-### Durable workflow
+Safe reuse requires a positive cleanup proof. If the backend cannot establish
+that state is reusable, the cell is quarantined rather than silently reused.
 
-An explicit state machine whose continuation can be persisted. Durable suspension releases the complete execution cell and guest store. LSF does not rely on arbitrary native stack checkpointing.
+## Error layers
 
-### Blob
+Domain errors belong to the capsule contract; callers can handle them as part
+of normal business behavior. Platform errors describe failed execution,
+containment, resource enforcement, or infrastructure. A client surface must
+preserve the distinction rather than encoding a domain failure as an apparent
+successful payload.
 
-A large immutable or staged value addressed through a capability rather than repeatedly copied through invocation envelopes. Blob storage can scale independently from execution-cell allocation.
-
-## Three planes
-
-- **Developer plane:** builds contracts and components, creates supply-chain evidence, signs artifacts, and publishes OCI artifacts.
-- **Control plane:** stores desired state, validates releases, compiles bindings and routes, evaluates policy, tracks nodes, and distributes immutable snapshots.
-- **Data plane:** receives calls and triggers, resolves, admits, schedules, materializes, binds capabilities, executes, commits, records effects, and returns results.
-
-## What LSF is not
-
-- one operating-system process per deployed service;
-- a library that links all services into one trusted address space;
-- a claim that remote or isolated calls are infallible;
-- a universal exactly-once wrapper around arbitrary external systems;
-- a requirement that service-local memory survive between calls;
-- a requirement that the control plane participate in every invocation.
-
-Continue with [[Architecture]], [[Execution-Cells|Execution cells]], and [[Glossary]].
+See [Activation lifecycle](Activation-Lifecycle), [Execution cells](Execution-Cells),
+and the [platform error model](https://github.com/KirilsTurkins/latent-service-fabric/blob/development/docs/protocol/platform-errors.md).

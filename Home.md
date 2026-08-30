@@ -1,66 +1,96 @@
 <!-- LSF-WIKI-MANAGED -->
+<!-- LSF-PHASE0-GATE: authorized -->
 # Latent Service Fabric
 
-Latent Service Fabric (LSF) is an interface-first systems project for executing independently deployable service capsules without assigning persistent processes, sockets, threads, heaps, or connection pools to idle services.
+Latent Service Fabric (LSF) is an interface-first systems project for running
+independently deployable service capsules without reserving a process, thread,
+socket, heap, or connection pool for every idle service.
 
-> **Document role:** This Wiki is explanatory and non-normative. Canonical contracts, architecture decisions, policies, and implementation requirements live in the [main repository](https://github.com/KirilsTurkins/latent-service-fabric). When the Wiki and repository disagree, the repository is authoritative.
+> **Current status:** the August 30 native-Linux full-gate receipt authorizes
+> Phase 1 for its recorded canonical execution identity. That handoff is not a
+> production-readiness or Phase 1 API-compatibility claim, and any later
+> execution-affecting change must be revalidated.
 
-## Project status
+The Wiki explains the project. The [`development` branch](https://github.com/KirilsTurkins/latent-service-fabric/tree/development)
+is authoritative for code, contracts, evidence, and delivery status.
 
-LSF is currently an architecture, contract, API, validation, test, and benchmark scaffold. The repository intentionally does **not** yet provide a production runtime, scheduler, storage implementation, network transport, compiler service, or provider implementation.
+## How to read this Wiki
 
-The first vertical slice is intended to load one trusted capsule, resolve one route, admit one invocation, lease one generic execution cell, call one WIT export, return one result, reclaim activation-owned state, and prove that registering dormant services does not increase process, thread, socket, or cell counts.
+| Label | Meaning |
+|---|---|
+| **Implemented Phase 0** | A narrow local capability exercised by the checked-in executable spike. |
+| **Recorded evidence** | A bounded observation for a specific fixture, configuration, environment, and source identity. |
+| **Planned architecture** | A design direction or checked contract surface that still needs phase-specific runtime work and proof. |
+| **Authorized handoff** | A claim made only by the full completion receipt when it explicitly authorizes the next phase. |
 
-## Core invariant
+## The core resource rule
 
 ```text
 resident resources = fixed node runtime + active activations + bounded shared caches
 ```
 
-Artifact storage, route indexes, policy metadata, and bounded caches may grow with the number of registered services. Execution allocation must not.
+A deployment can have immutable code, metadata, policy, and routing identity
+while dormant. Execution resources are allocated only when an invocation
+becomes an activation.
+
+## What Phase 0 actually implements
+
+- A Rust echo guest built as a real WebAssembly Component through generated WIT bindings.
+- A local `latentd phase0-spike` composition using real Wasmtime Component Model host bindings.
+- A fixed-capacity generic cell pool with affine leases and a bounded FIFO queue.
+- Fresh invocation-owned Wasmtime stores, host state, limits, cancellation, and bounded logs.
+- Containment and recovery exercises for success, declared domain error, trap,
+  deadline, cancellation, and memory pressure.
+- Machine-readable baseline, calibration, profiling, and resource-soak evidence
+  that the completion gate independently validates from raw artifacts.
+
+## What it does not implement or prove
+
+Phase 0 is not a production node or public API. It has no management listener,
+route table, deployment catalog, persistent state/effect implementation,
+generic multi-service dispatch, network transport, cluster operation,
+production security posture, production SLO, or dormant-service-density proof.
+
+![Phase 0 activation flow](assets/phase0-activation-flow.svg)
 
 ## Start here
 
-| Reader | Recommended path |
-| --- | --- |
-| New to LSF | [Core concepts](https://github.com/KirilsTurkins/latent-service-fabric/wiki/Core-Concepts) → [Architecture](https://github.com/KirilsTurkins/latent-service-fabric/wiki/Architecture) → [FAQ](https://github.com/KirilsTurkins/latent-service-fabric/wiki/FAQ) |
-| Evaluating the design | [Architecture](https://github.com/KirilsTurkins/latent-service-fabric/wiki/Architecture) → [Execution cells](https://github.com/KirilsTurkins/latent-service-fabric/wiki/Execution-Cells) → [Security and isolation](https://github.com/KirilsTurkins/latent-service-fabric/wiki/Security-and-Isolation) → [Testing and benchmarks](https://github.com/KirilsTurkins/latent-service-fabric/wiki/Testing-and-Benchmarks) |
-| Building a capsule | [Capsule development](https://github.com/KirilsTurkins/latent-service-fabric/wiki/Capsule-Development) → [Contracts and APIs](https://github.com/KirilsTurkins/latent-service-fabric/wiki/Contracts-and-APIs) → [State and effects](https://github.com/KirilsTurkins/latent-service-fabric/wiki/State-and-Effects) |
-| Contributing to LSF | [Getting started](https://github.com/KirilsTurkins/latent-service-fabric/wiki/Getting-Started) → [Development workflow](https://github.com/KirilsTurkins/latent-service-fabric/wiki/Development-Workflow) → [Design governance](https://github.com/KirilsTurkins/latent-service-fabric/wiki/Design-Governance) |
-| Tracking implementation | [Roadmap](https://github.com/KirilsTurkins/latent-service-fabric/wiki/Roadmap) → [repository issues](https://github.com/KirilsTurkins/latent-service-fabric/issues) |
+- [Phase 0 status](Phase-0-Status) — current authorization record, evidence
+  boundary, and future revalidation path.
+- [Phase 0 runbook](Phase-0-Runbook) — choose the correct validation and
+  evidence path without confusing a local check with a handoff.
+- [Getting started](Getting-Started) — validate the repository and run the
+  local spike.
+- [Architecture](Architecture) — distinguish the implemented spike from the
+  target fabric.
+- [Activation lifecycle](Activation-Lifecycle) and [Execution cells](Execution-Cells)
+  — ownership, containment, and reclamation rules.
+- [Contracts and APIs](Contracts-and-APIs) — WIT, Protobuf, schemas, Rust
+  seams, and SDK roles.
+- [Testing and benchmarks](Testing-and-Benchmarks) — verification commands and
+  the native-Linux evidence boundary.
+- [Roadmap](Roadmap) — Phase 0 through research promotion candidates.
 
-## Architecture at a glance
+## Choose a reading route
 
-![Animated LSF architecture at a glance](https://github.com/KirilsTurkins/latent-service-fabric/blob/docs/wiki/wiki/pages/assets/architecture-at-a-glance.gif?raw=1)
+| If you want to… | Start here | Then continue with |
+|---|---|---|
+| Run and validate the local spike | [Getting started](Getting-Started) | [Phase 0 runbook](Phase-0-Runbook) and [Testing and benchmarks](Testing-and-Benchmarks) |
+| Understand the execution model | [Core concepts](Core-Concepts) | [Architecture](Architecture), [Activation lifecycle](Activation-Lifecycle), and [Execution cells](Execution-Cells) |
+| Evaluate Phase 0 handoff readiness | [Phase 0 status](Phase-0-Status) | [Phase 0 runbook](Phase-0-Runbook), then the authoritative receipt and evidence ledger |
+| Plan a later capability | [Roadmap](Roadmap) | The relevant target-architecture page and linked repository authority |
 
-*Animated render generated from the [animated SVG source](https://github.com/KirilsTurkins/latent-service-fabric/blob/docs/wiki/wiki/pages/assets/architecture-at-a-glance.svg?raw=1) by the [Wiki diagram generator](https://github.com/KirilsTurkins/latent-service-fabric/blob/docs/wiki/wiki/visuals/generate_diagrams.py).*
+## Canonical sources
 
-A service is not a process. A release is an immutable capsule artifact. A deployment combines a release with mutable grants and limits. A route selects a revision. A request becomes a temporary activation in a generic cell.
-
-## Where authoritative information lives
-
-| Subject | Canonical source |
+| Topic | Repository authority |
 |---|---|
-| Project definition and repository layout | [README](https://github.com/KirilsTurkins/latent-service-fabric/blob/release/README.md) |
-| Architecture index | [ARCHITECTURE.md](https://github.com/KirilsTurkins/latent-service-fabric/blob/release/ARCHITECTURE.md) |
-| Detailed architecture | [`docs/architecture/`](https://github.com/KirilsTurkins/latent-service-fabric/tree/release/docs/architecture) |
-| Activation and commit semantics | [`docs/protocol/`](https://github.com/KirilsTurkins/latent-service-fabric/tree/release/docs/protocol) |
-| Guest contracts | [`wit/`](https://github.com/KirilsTurkins/latent-service-fabric/tree/release/wit) |
-| Management and invocation APIs | [`api/proto/`](https://github.com/KirilsTurkins/latent-service-fabric/tree/release/api/proto) |
-| Declarative resources | [`schemas/`](https://github.com/KirilsTurkins/latent-service-fabric/tree/release/schemas) |
-| Internal subsystem seams | [`crates/`](https://github.com/KirilsTurkins/latent-service-fabric/tree/release/crates) |
-| Accepted decisions | [`adr/`](https://github.com/KirilsTurkins/latent-service-fabric/tree/release/adr) |
-| Future proposals | [`rfcs/`](https://github.com/KirilsTurkins/latent-service-fabric/tree/release/rfcs) |
-| Contribution requirements | [CONTRIBUTING.md](https://github.com/KirilsTurkins/latent-service-fabric/blob/release/CONTRIBUTING.md) |
-| Validation baseline | [VALIDATION.md](https://github.com/KirilsTurkins/latent-service-fabric/blob/release/VALIDATION.md) |
-| Engineering phases | [Roadmap](https://github.com/KirilsTurkins/latent-service-fabric/blob/release/docs/roadmap.md) |
+| Project definition and current boundary | [README](https://github.com/KirilsTurkins/latent-service-fabric/blob/development/README.md) |
+| Phase 0 receipt and evidence ledger | [docs/phase-0-completion.md](https://github.com/KirilsTurkins/latent-service-fabric/blob/development/docs/phase-0-completion.md) |
+| Architecture | [ARCHITECTURE.md](https://github.com/KirilsTurkins/latent-service-fabric/blob/development/ARCHITECTURE.md) and [docs/architecture](https://github.com/KirilsTurkins/latent-service-fabric/tree/development/docs/architecture) |
+| Validation | [VALIDATION.md](https://github.com/KirilsTurkins/latent-service-fabric/blob/development/VALIDATION.md) |
+| Engineering phases | [docs/roadmap.md](https://github.com/KirilsTurkins/latent-service-fabric/blob/development/docs/roadmap.md) |
+| Open work | [GitHub issues](https://github.com/KirilsTurkins/latent-service-fabric/issues) |
 
-## Guiding distinction
-
-```text
-The repository defines LSF.
-The Wiki explains LSF.
-Issues and projects track the work.
-```
-
-Last reviewed against the `release` branch on **2026-08-22**.
+The key distinction is simple: repository source defines LSF, this Wiki makes
+it easier to navigate, and an authorized receipt—not narrative—establishes the
+Phase 0 handoff.

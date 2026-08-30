@@ -1,117 +1,28 @@
+<!-- LSF-WIKI-MANAGED -->
 # Glossary
 
-> **Document role:** Quick reference. Where a definition affects protocol or compatibility, the canonical contract or architecture document wins.
-
-## Activation
-
-A bounded temporary execution of one exact revision, function, input, identity, budget, and deadline.
-
-## Admission
-
-Pre-allocation evaluation of identity, policy, quota, payload, deadline feasibility, trust-class capacity, cell class, and overload.
-
-## AOT artifact
-
-A derived ahead-of-time compiled cache artifact. It is not a release and is valid only for its complete engine, target, configuration, policy, and CPU-feature key.
-
-## Binding
-
-A mapping from an imported WIT contract to a host capability or provider, with permitted physical execution modes.
-
-## Blob
-
-A large immutable or staged binary value accessed through a capability rather than repeatedly copied through invocation envelopes.
-
-## Budget
-
-A bounded allowance for CPU, wall time, memory, stack, host calls, payloads, fan-out, state, blobs, logs, effects, or descendant work.
-
-## Capability
-
-An explicit, policy-scoped external operation available only through the intersection of capsule request, deployment grant, and principal authorization.
-
-## Capsule
-
-An immutable deployable component plus manifest, contract graph, package metadata, and supply-chain evidence.
-
-## Cell
-
-A reusable generic sandbox allocation slot. It has no service identity while idle.
-
-## Commit receipt
-
-Durable evidence of the commit level reached for an activation, used to resolve lost-response ambiguity.
-
-## Control plane
-
-The desired-state, catalog, policy, binding, routing, inventory, and audit plane. It does not execute capsule code and is not on the ordinary invocation hot path.
-
-## Data plane
-
-The node path that receives, resolves, admits, schedules, materializes, binds, executes, commits, records effects, and returns invocation results.
-
-## Deployment
-
-Mutable grants, limits, placement, availability targets, and route weight applied to an immutable release.
-
-## Domain error
-
-A service-specific error declared by the WIT contract.
-
-## Durable workflow
-
-An explicit state machine that can persist a continuation and release its complete execution cell during suspension.
-
-## Effect intent
-
-A durable description of an external operation with a deterministic identity, provider operation, payload, idempotency key, deadline, and audit context.
-
-## Entity lane
-
-Ephemeral ownership for serialized or affinity-sensitive work on one entity key. It disappears when no queued or active work remains.
-
-## Execution host
-
-A fixed node-owned process that may contain execution cells, optionally partitioned by trust class.
-
-## Platform error
-
-A stable fabric-level failure code separate from domain errors.
-
-## Provider
-
-A host or service implementation that satisfies a capability or imported contract.
-
-## Release
-
-An immutable capsule identity addressed by content digest.
-
-## Revision
-
-A release combined with one compiled deployment-policy generation.
-
-## Route
-
-A rule selecting eligible revisions for a logical service or trigger.
-
-## Route snapshot
-
-An immutable, content-digested, monotonically generated set of resolved routes, revisions, bindings, and policy references distributed to nodes.
-
-## Service
-
-A stable logical name. It is not a process, port, listener, heap, or resident instance.
-
-## State transaction
-
-An activation-scoped read and staged-write set committed with the selected consistency and conflict semantics.
-
-## WIT
-
-WebAssembly Interface Types, the authoritative language for capsule-visible imports, exports, functions, resources, futures, and streams.
-
-## Further reading
-
-- [[Core-Concepts|Core concepts]]
-- [[Contracts-and-APIs|Contracts and APIs]]
-- [[Activation-Lifecycle|Activation lifecycle]]
+| Term | Definition |
+|---|---|
+| Activation | A bounded execution attempt for one invocation. |
+| Affine lease | A non-cloneable cell lease whose issuer controls release/quarantine authority. |
+| Capsule | A Component Model binary plus immutable metadata and contract identity. |
+| Cell | A generic reusable node allocation slot; never a permanent service instance. |
+| Component Model | The WebAssembly component boundary defined through WIT imports and exports; Phase 0 invokes the echo fixture through Wasmtime. |
+| Completion receipt | Machine-readable result from the Phase 0 gate, including evidence verification and authorization state. |
+| Domain error | A contract-declared service result. |
+| Evidence manifest | A checksummed inventory of retained raw artifacts that the gate verifies before trusting an aggregate. |
+| Execution identity | Canonical identity of source/fixture/tooling inputs relevant to measured execution. |
+| Fixture | A checked-in, reproducible test capsule and its controlled scenarios; it is not a generally admitted production artifact. |
+| Fresh store | Invocation-owned Wasmtime state that is discarded after an activation. |
+| Gate | The fail-closed validation that decides whether evidence authorizes the next handoff. |
+| Handoff | The explicit evidence-backed boundary at which a completed phase may authorize later work. |
+| Native-Linux evidence | Calibration, profile, or soak data gathered on an accepted clean Linux host/VM. |
+| Platform error | An infrastructure or execution failure outside a service’s declared domain result. |
+| Prepared component | Bounded node-owned state ready for invocation; distinct from a leased cell/store. |
+| Quarantine | Removing a cell from reusable capacity when safe cleanup is not proven. |
+| Release | Immutable capsule artifact represented by content identity. |
+| Revision | Release plus deployment configuration. |
+| Route | A rule selecting a revision for new work. |
+| Soak | Long-running repeated-work evidence used to study bounded resource behavior. |
+| Smoke validation | A smaller deterministic validation path whose success is distinct from Phase 1 authorization. |
+| WIT | WebAssembly Interface Types; the capsule-facing contract authority. |

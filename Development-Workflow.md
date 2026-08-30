@@ -1,95 +1,64 @@
-# Development Workflow
+<!-- LSF-WIKI-MANAGED -->
+# Development workflow
 
-> **Document role:** Contributor orientation. `CONTRIBUTING.md`, `VALIDATION.md`, toolchain files, issue requirements, and repository policies are authoritative.
+Use the repository’s pinned toolchain and validation commands. Generated
+artifacts belong below `target/` or Cargo `OUT_DIR`; authoritative WIT,
+Protobuf, schemas, and handwritten sources must not be overwritten.
 
-## 1. Start from an issue or accepted design
-
-Before coding, identify:
-
-- the concrete acceptance requirements;
-- affected contract surfaces;
-- relevant ADRs or RFCs;
-- compatibility impact;
-- security and resource-accounting impact;
-- required conformance tests or benchmark evidence.
-
-Do not infer a runtime behavior that contradicts an accepted interface or invariant.
-
-## 2. Classify the change
-
-| Change | Expected process |
-|---|---|
-| Core invariant, dependency direction, execution model, or compatibility promise | ADR |
-| Proposal needing review before contract changes | RFC |
-| WIT, Protobuf, JSON Schema, Rust trait, or SDK change | Interface review |
-| Code behind an accepted seam | Implementation review |
-| Paging, fusion, native isolation, or other unpromoted experiment | Keep under `research/` until promoted by ADR |
-
-## 3. Use a focused branch
-
-Use a descriptive prefix such as `feat/`, `fix/`, `docs/`, `refactor/`, `test/`, or `research/`. Keep unrelated architectural or formatting changes out of the branch.
-
-## 4. Preserve contract authority
-
-- WIT is authoritative for guest-visible component contracts.
-- Protobuf is authoritative for control-plane and generic management RPCs.
-- JSON Schema is authoritative for declarative resources.
-- Rust traits define internal seams.
-- SDK surfaces must preserve rather than redefine semantics.
-
-Generated artifacts belong only where generation is reproducible and repository policy permits them.
-
-## 5. Validate locally
-
-Install the exact pinned toolchain and run:
+## Everyday validation
 
 ```bash
 python3.13 -m venv .venv
 . .venv/bin/activate
 python -m pip install --requirement tools/requirements.lock
 make validate
+make repository-tests
 ```
 
-The root `Cargo.lock` is authoritative. Validation must not rewrite handwritten contracts.
+The commands check Rust formatting/build/lint/tests, contracts, component
+builds, SDK surfaces, and repository tooling.
 
-The explicit MSRV check is:
+## Phase 0 executable checks
 
 ```bash
-rustup toolchain install 1.94.1 --profile minimal
-cargo +1.94.1 check --workspace --all-targets --all-features --locked
+make phase0-spike-demo
+make phase0-gate-smoke
+make phase0-gate
 ```
 
-## 6. Test the architectural claim
+Smoke mode is a deterministic CI-sized correctness check. Full mode is the
+completion gate and returns non-zero when that run's receipt is not authorized.
+The retained August 30 native-Linux full receipt is authorized for its
+canonical execution identity. Never describe a smoke pass as Phase 1
+authorization.
 
-Compilation is necessary but insufficient. Add or update the relevant conformance, compatibility, security, integration, chaos, leak, or benchmark specification.
+## Evidence changes
 
-A scheduler change, for example, should address bounded queues and fairness. A cell change should address reset and leakage. A state change should address conflicts, commit inspection, idempotency, and ambiguity.
+Raw calibration, profiling, and soak archives are evidence, not decorative
+attachments. Do not alter them by hand. A new execution-relevant source,
+fixture, configuration, or toolchain change may require fresh compatible
+native-Linux evidence. Run the heavyweight evidence scripts only from a clean
+native Linux host or VM, and retain their raw data/manifests/checksums.
 
-## 7. Prepare the pull request
+## Wiki publication
 
-A pull request should explain:
+The Wiki is intentionally published locally, not by a GitHub workflow. The
+checked-in [Wiki source guide](https://github.com/KirilsTurkins/latent-service-fabric/blob/development/wiki/README.md)
+defines a validate-only command, a local diff plan, and an explicit publish
+step. The publisher preserves pages outside LSF’s managed set.
 
-- affected contract surfaces;
-- compatibility impact;
-- security impact;
-- resource-accounting impact;
-- relevant ADR or RFC;
-- tests and benchmark evidence;
-- generated artifacts and how they are reproduced;
-- known limitations.
+The publisher validates every internal Wiki link, local image, and
+development-branch repository reference before it can stage a change. It also
+refuses a publication whose prominent Phase 0 status conflicts with the
+authoritative completion document.
 
-Review the diff for accidental generated files, unbounded allocations, ambient guest access, hidden retry assumptions, and service-specific persistent resources.
+When adding a page, keep it self-contained, start it with the managed marker
+and an H1 heading, add it to the sidebar, and use only checked-in accessible
+assets with descriptive alt text. The local checks reject orphaned pages,
+unreferenced assets, remote images, and unsafe embedded content.
 
-## 8. Keep the Wiki non-normative
+## Contribution discipline
 
-Update canonical repository documentation first. Then update the Wiki summary or navigation if the merged change affects reader guidance.
-
-Do not place a unique security requirement, compatibility promise, or protocol rule only in the Wiki.
-
-## Canonical sources
-
-- [CONTRIBUTING.md](https://github.com/KirilsTurkins/latent-service-fabric/blob/release/CONTRIBUTING.md)
-- [Toolchain baseline](https://github.com/KirilsTurkins/latent-service-fabric/blob/release/docs/development/toolchain.md)
-- [VALIDATION.md](https://github.com/KirilsTurkins/latent-service-fabric/blob/release/VALIDATION.md)
-- [Architecture decisions](https://github.com/KirilsTurkins/latent-service-fabric/tree/release/adr)
-- [RFCs](https://github.com/KirilsTurkins/latent-service-fabric/tree/release/rfcs)
+An implementation change should identify its affected contracts, compatibility
+impact, security/resource-accounting impact, relevant decision record, and
+reproducible validation. See [CONTRIBUTING.md](https://github.com/KirilsTurkins/latent-service-fabric/blob/development/CONTRIBUTING.md).

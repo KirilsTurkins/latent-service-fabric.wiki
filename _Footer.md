@@ -1,5 +1,9 @@
+<!-- LSF-WIKI-MANAGED -->
 ---
 
 **Latent Service Fabric Wiki** — explanatory, non-normative documentation.
 
-Canonical contracts, architecture decisions, security requirements, compatibility guarantees, and implementation rules live in the [main repository](https://github.com/KirilsTurkins/latent-service-fabric). Wiki content was last reviewed against the `release` branch on **2026-08-22**.
+The [`development` branch](https://github.com/KirilsTurkins/latent-service-fabric/tree/development)
+is authoritative for contracts, implementation, evidence, roadmap state, and
+Phase 0 authorization. The Wiki publisher records its source revision in the
+Wiki manifest when it is explicitly run locally.
