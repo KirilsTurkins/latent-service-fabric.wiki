@@ -1,7 +1,7 @@
 {
   "schema_version": "latent-service-fabric.wiki-manifest.v1",
   "publisher": "wiki/visuals/validate_wiki.py",
-  "source_revision": "4218bc4d08ba0aab43174f9e95431e1e06e058d9",
+  "source_revision": "27a2cbda58a0fda4a8223d58f6f1cffc02f5fd0d",
   "managed_files": [
     "Activation-Lifecycle.md",
     "Architecture.md",
