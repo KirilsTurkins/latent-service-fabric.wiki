@@ -1,44 +1,14 @@
 <!-- LSF-WIKI-MANAGED -->
 # Security and isolation
 
-LSF’s security model is architectural direction plus a narrow Phase 0
-containment result. The current spike must not be presented as a production
-security boundary.
+The standalone node listens on explicit loopback HTTP endpoints and authenticates bounded configured Bearer credentials. Tenant roles scope releases, deployments and invocation; inventory requires operator authority. This is not a public TLS endpoint or multi-node identity system.
 
-## Phase 0 protections exercised
+Wasmtime provides the Component Model boundary, fresh stores and budgeted execution. Context, logs and clocks follow disclosure/redaction policy. No ambient WASI filesystem, environment, process or network authority is installed. Unsupported capability/resource dimensions fail instead of silently granting access.
 
-The local Wasmtime path applies bounded component size, linear memory, fuel,
-wall-clock deadline, log storage, prepared-cache, pool, and queue limits. It
-uses epoch interruption for non-cooperative guest work and a fresh store/host
-state for every invocation.
+Budget ceilings intersect capsule, deployment, node and request policy: CPU fuel, guest memory, accepted log bytes and monotonic wall/deadline limits. Cancellation acceptance, native interruption and completed cleanup are separate; uncertain cells are quarantined.
 
-The containment suite demonstrates that the tested trap, timeout,
-cancellation, fuel, and memory-pressure paths remain activation-local and that
-a healthy echo can follow them. If cleanup is not explicitly reusable, the
-cell is quarantined.
+Component digests and durable metadata verification are implemented. OCI signatures, provenance/SBOM and trusted AOT distribution are Phase 2. General capability providers are Phase 3; mTLS clustered identity is later. In-process class pools do not implement separate trust-host isolation.
 
-## Important limits
+No completion report, benchmark or alpha tag establishes production security certification. Follow the [security policy](https://github.com/KirilsTurkins/latent-service-fabric/blob/release/SECURITY.md).
 
-Phase 0 does not establish:
-
-- tenant authentication, authorization, or identity delegation;
-- production capability grants for HTTP, secrets, blobs, state, or events;
-- multi-tenant memory/handle isolation guarantees;
-- signed artifact admission, provenance verification, or SBOM policy;
-- host-process trust sharding, network policy, mTLS, or audit retention; or
-- a claim that arbitrary guest code is safe to run in production.
-
-The echo fixture is a locally trusted test artifact. Its successful execution
-does not grant trust to a general uploaded capsule.
-
-## Target security rules
-
-The intended design uses WIT-declared imports intersected with deployment and
-caller policy. Capability handles are activation-scoped and must be revoked at
-cleanup. Stronger blast-radius containment can use a fixed number of
-trust-class execution hosts; it must not devolve into a persistent process per
-service.
-
-Read the [security architecture](https://github.com/KirilsTurkins/latent-service-fabric/blob/development/docs/architecture/security.md),
-[identity and capabilities architecture](https://github.com/KirilsTurkins/latent-service-fabric/blob/development/docs/architecture/identity-and-capabilities.md),
-and [SECURITY.md](https://github.com/KirilsTurkins/latent-service-fabric/blob/development/SECURITY.md).
+Authorities: [capabilities](https://github.com/KirilsTurkins/latent-service-fabric/blob/release/docs/runtime/capabilities.md), [standalone node](https://github.com/KirilsTurkins/latent-service-fabric/blob/release/docs/reference/standalone-node.md), [security architecture](https://github.com/KirilsTurkins/latent-service-fabric/blob/release/docs/architecture/security.md).

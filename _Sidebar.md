@@ -1,34 +1,37 @@
 <!-- LSF-WIKI-MANAGED -->
+
 ### Start
 
 - [[Home]]
-- [[Phase-0-Status|Phase 0 status]]
-- [[Phase-0-Runbook|Phase 0 runbook]]
-- [[Getting-Started|Getting started]]
+- [[Getting-Started]]
+- [[Phase-1-Status]]
 - [[FAQ]]
 - [[Glossary]]
 
-### Implemented Phase 0
+### Architecture
 
-- [[Core-Concepts|Core concepts]]
 - [[Architecture]]
-- [[Activation-Lifecycle|Activation lifecycle]]
-- [[Execution-Cells|Execution cells]]
-- [[Capsule-Development|Capsule development]]
-- [[Testing-and-Benchmarks|Testing and benchmarks]]
+- [[Core-Concepts]]
+- [[Activation-Lifecycle]]
+- [[Execution-Cells]]
+- [[Security-and-Isolation]]
+- [[Deployment-and-Routing]]
+- [[State-and-Effects]]
 
-### Contracts and target architecture
+### Build and operate
 
-- [[Contracts-and-APIs|Contracts and APIs]]
-- [[Security-and-Isolation|Security and isolation]]
-- [[Deployment-and-Routing|Deployment and routing]]
-- [[State-and-Effects|State and effects]]
+- [[Operator-CLI]]
+- [[SDKs]]
+- [[Capsule-Development]]
+- [[Contracts-and-APIs]]
+- [[Development-Workflow]]
+
+### Evidence and project
+
+- [[Performance-and-Infrastructure]]
+- [[Testing-and-Benchmarks]]
 - [[Roadmap]]
-
-### Project reference
-
-- [[Development-Workflow|Development workflow]]
-- [[Repository-Map|Repository map]]
-- [[Design-Governance|Design governance]]
-- [Repository](https://github.com/KirilsTurkins/latent-service-fabric)
-- [Current issues](https://github.com/KirilsTurkins/latent-service-fabric/issues)
+- [[Design-Governance]]
+- [[Repository-Map]]
+- [[Phase-0-Status]]
+- [[Phase-0-Runbook]]

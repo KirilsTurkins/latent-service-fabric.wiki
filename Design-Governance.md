@@ -1,36 +1,12 @@
 <!-- LSF-WIKI-MANAGED -->
 # Design governance
 
-LSF uses explicit decision records because resource accounting, compatibility,
-and containment claims are architectural commitments rather than incidental
-implementation details.
+Canonical decisions live in ADRs; proposals needing design work live in RFCs. Invariants include component-native WIT boundaries, no per-service idle execution allocation, reusable generic cells, explicit capability authority, immutable metadata and local routing independent of ordinary control-plane calls.
 
-## Decision hierarchy
+An accepted design can intentionally precede implementation. OCI, general capability, state/effect, cluster and workflow declarations do not imply shipped features. [Phase 1 status](Phase-1-Status) identifies the delivered boundary.
 
-| Record | Use it for |
-|---|---|
-| ADR | An accepted decision affecting an invariant, dependency direction, execution model, or compatibility promise. |
-| RFC | A proposed design that needs review before contracts change. |
-| Issue | Scoped implementation/evidence work and acceptance criteria. |
-| Evidence artifact | Raw measurements, aggregate reports, and receipts supporting a bounded claim. |
+Keep implementation identity, contract compatibility and measured source identity separate. Evidence is not rewritten after source changes or disappointing results. Failed runs, regressions, unavailable fields and scoped targets remain visible.
 
-## Rules that guide changes
+The Wiki explains canonical material and contains no unique security rule or compatibility guarantee. Wiki publication and branches remain separate from product branches.
 
-- WIT is authoritative for guest-visible component contracts.
-- Protobuf is authoritative for control-plane and generic platform RPCs.
-- Domain and platform errors remain separate.
-- No API may require a persistent process, listener, thread, or pool per service.
-- New side effects require explicit retry/idempotency semantics.
-- Research stays outside the baseline until evidence and an ADR promote it.
-- A ticket’s closed state cannot substitute for required test or gate evidence.
-
-## Phase 0 reporting discipline
-
-The Phase 0 gate is deliberately fail-closed. Documentation must report the
-actual receipt state, distinguish local feasibility evidence from production
-guarantees, and avoid moving unmet acceptance criteria informally between
-issues.
-
-Read [CONTRIBUTING.md](https://github.com/KirilsTurkins/latent-service-fabric/blob/development/CONTRIBUTING.md),
-[ADRs](https://github.com/KirilsTurkins/latent-service-fabric/tree/development/adr),
-and [RFCs](https://github.com/KirilsTurkins/latent-service-fabric/tree/development/rfcs).
+Authorities: [ADRs](https://github.com/KirilsTurkins/latent-service-fabric/blob/release/adr/README.md), [RFCs](https://github.com/KirilsTurkins/latent-service-fabric/blob/release/rfcs/README.md), [contributing](https://github.com/KirilsTurkins/latent-service-fabric/blob/release/CONTRIBUTING.md).

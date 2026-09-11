@@ -1,34 +1,21 @@
 <!-- LSF-WIKI-MANAGED -->
 # Repository map
 
-The repository is intentionally organized around contract authorities,
-replaceable Rust seams, executable evidence, and future architecture.
+| Path | Purpose |
+| --- | --- |
+| `apps/latentd` | Standalone Linux node and retained Phase 0 paths. |
+| `apps/latent` | Working developer/operator RPC CLI. |
+| `apps/latent-control` | Later separate control-plane surface, not a Phase 1 deployed service. |
+| `crates/` | Implemented subsystems and explicit future trait seams. |
+| `wit/`, `api/proto/`, `schemas/` | Authoritative component/RPC/declarative contracts. |
+| `sdk/` | Six interface-only language surfaces. |
+| `examples/` | Maintained Rust echo and declarative/contract examples. |
+| `docs/` | Runtime/operations/protocol guides, completion reports and roadmap. |
+| `tests/`, `tools/` | Validation, bounded conformance and explicit full measurements. |
+| `benchmarks/` | Compact reports/evidence with bounded retention. |
+| `adr/`, `rfcs/`, `research/` | Decisions, proposals and unpromoted experiments. |
+| `wiki/` on `docs/wiki` | Separate Wiki source, visual generator, validator and publication. |
 
-| Path | Current purpose |
-|---|---|
-| `apps/` | Binary entry points; `latentd` contains the finite Phase 0 spike mode. |
-| `crates/` | Rust data models, architectural interfaces, fixed pool, activation runner, and Wasmtime pieces. |
-| `wit/` | Guest-visible platform capability and component contracts. |
-| `api/proto/` | Control-plane and generic invocation Protobuf contracts. |
-| `schemas/` | Declarative resource schemas. |
-| `sdk/` | Cross-language interface surfaces. |
-| `examples/` | Echo fixture and other contract/declarative examples. |
-| `benchmarks/phase0/` | Baseline, calibration, profile, and soak evidence. |
-| `docs/` | Architecture, development, protocol, operational, testing, and Phase 0 evidence documentation. |
-| `wiki/` | Managed GitHub Wiki pages, accessible SVG diagrams, and the local publication guide. |
-| `tools/` | Validation, component build, spike, evidence aggregation, gate, and local Wiki-publisher tooling. |
-| `adr/` | Accepted architecture decisions. |
-| `rfcs/` | Proposals that require design review. |
-| `research/` | Experimental tracks not promoted into the baseline. |
-| `tests/` | Conformance, compatibility, security, integration, chaos, and leak-test specifications. |
+Use release for published product source and development for integration. Wiki branch code is an older snapshot, not a runnable release reference.
 
-## Useful entry points
-
-- [README](https://github.com/KirilsTurkins/latent-service-fabric/blob/development/README.md)
-- [Architecture index](https://github.com/KirilsTurkins/latent-service-fabric/blob/development/ARCHITECTURE.md)
-- [Validation baseline](https://github.com/KirilsTurkins/latent-service-fabric/blob/development/VALIDATION.md)
-- [Phase 0 completion gate](https://github.com/KirilsTurkins/latent-service-fabric/blob/development/docs/phase-0-completion.md)
-- [API surface map](https://github.com/KirilsTurkins/latent-service-fabric/blob/development/docs/api-surface.md)
-
-Generated files are intentionally isolated below `target/` or Cargo `OUT_DIR`.
-They should not be edited or committed as authoritative source.
+Authorities: [README](https://github.com/KirilsTurkins/latent-service-fabric/blob/release/README.md), [architecture index](https://github.com/KirilsTurkins/latent-service-fabric/blob/release/ARCHITECTURE.md), [tools](https://github.com/KirilsTurkins/latent-service-fabric/blob/release/tools/README.md).

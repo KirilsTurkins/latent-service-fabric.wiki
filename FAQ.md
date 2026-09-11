@@ -1,71 +1,34 @@
 <!-- LSF-WIKI-MANAGED -->
-# FAQ
+# Frequently asked questions
 
-## Is a service a process in LSF?
+## Is LSF still a scaffold?
 
-No. A service is logical identity, immutable artifact metadata, policy, and
-route information. An invocation temporarily leases a generic execution cell.
+The single-node runtime, catalogs, CLI and supported RPCs are implemented; Phase 1 is complete. Later-phase subsystems retain interfaces/designs. The alpha release does not claim production readiness.
 
-## Is LSF production-ready today?
+## Is each service a process or container?
 
-No. The repository has a narrow Phase 0 local spike. It does not provide the
-Phase 1 public node, management, routing, deployment, or production-security
-surface.
+Dormant services are metadata and artifacts. Invocations lease generic capacity and own temporary guest state. Fixed execution topology does not imply constant catalog RSS.
 
-## Can Phase 1 work begin now?
+## Is it faster than Docker or Kubernetes?
 
-Yes. The August 30 clean native-Linux full-gate receipt authorizes Phase 1
-engineering work for its recorded canonical execution identity. That does not
-make every Phase 1 issue merge-ready or complete: each still needs its own
-acceptance criteria, review, and evidence.
+Native handlers were faster in every headline warm pair. LSF reduced dense-cohort leaf memory and startup costs; single-service memory favored native. See [performance and infrastructure](Performance-and-Infrastructure).
 
-## Does issue #25's closure establish the Phase 0 handoff?
+## Can I rely on a 1 or 2 ms deadline?
 
-No. The current handoff is established by the clean-checkout full-gate receipt
-with `authorization_status: "authorized"`, not by administrative issue state.
-Issue closure alone is never a substitute for that evidence.
+There is no universal guarantee. Historical resident Echo achieved 99.7857% useful success at 2 ms and zero at 1 ms. Later one-second-budget infrastructure percentiles do not retest that deadline target. Cold preparation, queues, transport and cleanup require headroom.
 
-## Does a smoke gate pass authorize Phase 1?
+## Does accepted cancel mean cleanup is finished?
 
-No. `make phase0-gate-smoke` validates a smaller deterministic path and
-reports authorization separately. Only `make phase0-gate` can require an
-authorized receipt.
+No. Accepted cancellation, terminal status, disconnect and native reclamation differ. Keep a known activation ID and inspect explicit status/cancel responses; do not automatically retry unknown outcomes.
 
-## What should I do when the full gate is blocked?
+## Are SDKs ready-made network clients?
 
-Keep the receipt and follow the [Phase 0 runbook](Phase-0-Runbook). A blocker
-is reviewable evidence of the exact condition that still needs correction; do
-not replace it with issue closure, a renamed aggregate, or a smoke result.
+They are interface models with executable fixtures, without transports/serializers/retries. The current CLI has an actual generated gRPC implementation.
 
-## Can WSL create new Phase 0 calibration, profiling, or soak evidence?
+## Does the Kubernetes benchmark deliver LSF clustering?
 
-No. WSL can be useful for development and gate validation, but the native
-evidence scripts reject WSL and containers as new reference environments.
-Use a clean native Linux host or VM.
+No. It deploys standalone LSF and native comparators on actual local Kubernetes. Clustered control, HA and multi-zone placement remain later work.
 
-## What does the Phase 0 spike prove?
+## What comes next?
 
-It proves a bounded, local real Component Model echo path through Wasmtime,
-fixed cells, containment/recovery exercises, and documented measurement
-evidence for its recorded configuration. It does not prove a production fabric.
-
-## Are the checked-in Protobuf services already live APIs?
-
-No. They are authoritative contracts and planned surfaces. An implemented,
-validated public runtime behind them is later work.
-
-## Why can a cell be quarantined instead of reused?
-
-Reuse is allowed only after cleanup is explicitly proved safe. Quarantine is a
-conservative response when the runtime cannot establish that state is clean.
-
-## Does the native-Linux soak prove no leaks forever?
-
-No. It records a bounded plateau for its selected host/configuration and
-duration. It does not establish arbitrary-duration leak freedom or a
-production SLO.
-
-## Where should I look for the current truth?
-
-Start with [Phase 0 status](Phase-0-Status), then consult the linked
-`development`-branch documentation, raw evidence, receipt, and issues.
+Phase 2 packaging/supply chain: OCI, signatures/provenance/SBOM, trusted AOT distribution and rollout orchestration. See [Roadmap](Roadmap).

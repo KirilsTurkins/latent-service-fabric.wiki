@@ -1,36 +1,12 @@
 <!-- LSF-WIKI-MANAGED -->
-# State and effects
+# State and effects: later-phase design
 
-State and external effects are documented target capabilities; they are not
-implemented by the Phase 0 spike.
+**Phase 1 is stateless.** Durable keyed state, effect outbox, entity ownership lanes, state transactions and durable workflow suspension are not exposed. Corresponding contracts/traits are design surfaces, not provider guarantees. Nonzero state/blob/effect/child-call budgets are rejected by Phase 1.
 
-## Intended model
+Phase 4 plans namespace-scoped transactions, optimistic concurrency, atomic state/effect-intent commit where supported, durable outbox dispatch, idempotency and entity-key routing. Phase 6 plans explicit workflow state machines, timers, awaited effects, replay and compensation.
 
-The target architecture separates:
+The design does not promise universal exactly-once external effects. A provider can apply an operation and lose the response; recovery requires stable identity, status inspection, idempotency or compensation. Timeout never establishes nonexecution. This also informs current stateless outcome handling.
 
-- transactional keyed state with explicit conflict semantics;
-- durable effect intents recorded with state changes;
-- asynchronous effect dispatch and idempotency handling; and
-- entity-key routing and workflow continuation where required.
+Future durable suspension persists explicit continuation state and releases the cell. Arbitrary native-stack checkpointing is outside the current model. Paging/fusion/continuation experiments remain optional and unpromoted.
 
-This separation prevents a transient invocation result from being mistaken for
-proof that a state mutation and an external effect have both happened exactly
-once. Response loss, commit ambiguity, and provider failure need explicit
-contract-level semantics.
-
-## Phase 0 boundary
-
-The echo spike has no state backend, durable outbox, provider dispatch,
-idempotency key, effect retry loop, or workflow continuation. Its cleanup
-proof concerns invocation-owned Wasmtime and pool resources, not transaction
-or provider resources.
-
-Future state/effect work must add its own validation for isolation,
-reclamation, ambiguity handling, and recovery. It cannot inherit those claims
-from a local echo result.
-
-## Canonical sources
-
-- [State and effects architecture](https://github.com/KirilsTurkins/latent-service-fabric/blob/development/docs/architecture/state-and-effects.md)
-- [Commit protocol](https://github.com/KirilsTurkins/latent-service-fabric/blob/development/docs/protocol/commit-protocol.md)
-- [Phase 4 roadmap](https://github.com/KirilsTurkins/latent-service-fabric/blob/development/docs/roadmap.md)
+Authorities: [state/effects architecture](https://github.com/KirilsTurkins/latent-service-fabric/blob/release/docs/architecture/state-and-effects.md), [commit protocol](https://github.com/KirilsTurkins/latent-service-fabric/blob/release/docs/protocol/commit-protocol.md), [roadmap](https://github.com/KirilsTurkins/latent-service-fabric/blob/release/docs/roadmap.md).
